@@ -1,44 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Frontend Mentor | Tip calculator app</title>
+  </head>
+  <body>
+    <div class="page-container">
+      <header>
+        <img src="images/logo.svg" alt="splitter logo" />
+      </header>
+      <form>
+        <div class="card-container">
+          <div class="calculator-container">
+            <label>
+              Bill
+              <input type="number" id="bill-input" />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Tip calculator app</title>
+              <span class="input-text">
+                <img src="images/icon-dollar.svg" aria-hidden="true" />
+              </span>
+            </label>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+            <div class="tip-container">
+              <p>Select Tip %</p>
 
-  Bill
+              <div class="tip-grid">
+                <div>
+                  <label for="5">5%</label>
+                  <input type="radio" name="tip" value="5" class="tip-input" id="5" />
+                </div>
 
-  Select Tip %
-  5%
-  10%
-  15%
-  25%
-  50%
-  Custom
+                <div>
+                  <label for="10">10%</label>
+                  <input type="radio" name="tip" value="10" class="tip-input" id="10" />
+                </div>
 
-  Number of People
+                <div>
+                  <label for="15">15%</label>
+                  <input type="radio" name="tip" value="15" class="tip-input" id="15" />
+                </div>
 
-  Tip Amount
-  / person
+                <div>
+                  <label for="25">25%</label>
+                  <input type="radio" name="tip" value="25" class="tip-input" id="25" />
+                </div>
 
-  Total
-  / person
+                <div>
+                  <label for="50">50%</label>
+                  <input type="radio" name="tip" value="50" class="tip-input" id="50" />
+                </div>
 
-  Reset
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+                <div>
+                  <input type="number" id="custom" placeholder="Custom" aria-placeholder="Custom tip" />
+                </div>
+              </div>
+            </div>
+
+            <div class="people-container">
+              <label>
+                Number of People
+                <input type="number" id="people" />
+
+                <span class="input-text">
+                  <img src="images/icon-person.svg" aria-hidden="true" />
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="results-container">
+            <div class="amount">
+              <div>
+                <p class="bold">Tip Amount</p>
+                <p class="per-person">/ person</p>
+              </div>
+
+              <div>
+                <p class="text-result">$0.00</p>
+              </div>
+            </div>
+
+            <div class="total">
+              <div>
+                <p class="bold">Total</p>
+                <p class="per-person">/ person</p>
+              </div>
+
+              <div>
+                <p class="text-result">$0.00</p>
+              </div>
+            </div>
+
+            <div class="reset-btn">
+              <button type="reset">Reset</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
 </html>

@@ -1,0 +1,13 @@
+@import url(https://fonts.googleapis.com/css?family=Space+Mono:regular,italic,700,700italic);
+
+:root {
+  --clr-white: hsl(0, 100%, 100%);
+  --clr-green-50: hsl(189, 47%, 97%);
+  --clr-green-200: hsl(185, 41%, 84%);
+  --clr-green-400: hsl(184, 14%, 56%);
+  --clr-green-500: hsl(186, 14%, 43%);
+  --clr-green-900: hsl(183, 100%, 15%);
+  --clr-blue: hsl(172, 67%, 45%);
+
+  --fw-700: 700;
+}
