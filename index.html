@@ -15,14 +15,16 @@
       <form>
         <div class="card-container">
           <div class="calculator-container">
-            <label>
-              Bill
-              <input type="number" id="bill-input" />
+            <div class="bill-container">
+              <label>
+                Bill
+                <input type="number" id="bill-input" />
 
-              <span class="input-text">
-                <img src="images/icon-dollar.svg" aria-hidden="true" />
-              </span>
-            </label>
+                <span class="input-text">
+                  <img src="images/icon-dollar.svg" aria-hidden="true" />
+                </span>
+              </label>
+            </div>
 
             <div class="tip-container">
               <p>Select Tip %</p>
@@ -62,7 +64,10 @@
             <div class="people-container">
               <label>
                 Number of People
+
                 <input type="number" id="people" />
+
+                <p class="error hidden">Can't be zero</p>
 
                 <span class="input-text">
                   <img src="images/icon-person.svg" aria-hidden="true" />

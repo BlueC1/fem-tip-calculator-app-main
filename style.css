@@ -3,11 +3,244 @@
 :root {
   --clr-white: hsl(0, 100%, 100%);
   --clr-green-50: hsl(189, 47%, 97%);
-  --clr-green-200: hsl(185, 41%, 84%);
+  --clr-green-bg: hsl(185, 41%, 84%);
   --clr-green-400: hsl(184, 14%, 56%);
   --clr-green-500: hsl(186, 14%, 43%);
   --clr-green-900: hsl(183, 100%, 15%);
+
   --clr-blue: hsl(172, 67%, 45%);
+  --clr-blue-hover: hsl(173, 57%, 72%);
+
+  --clr-orange: hsl(24, 78%, 55%);
 
   --fw-700: 700;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body,
+input,
+button {
+  font-family: 'Space Mono', Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: var(--clr-green-bg);
+}
+
+.page-container {
+  height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 3rem;
+}
+
+.card-container {
+  margin: auto;
+  width: 95%;
+  max-width: 25rem;
+  background-color: var(--clr-white);
+  border-radius: 1.3rem;
+  padding: 1.5rem;
+}
+
+.bill-container {
+  margin-bottom: 2rem;
+}
+
+.bill-container label,
+.people-container label,
+.tip-container p {
+  color: var(--clr-green-500);
+  font-weight: var(--fw-700);
+  font-size: 0.9rem;
+}
+
+.bill-container label,
+.people-container label {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.bill-container input,
+.people-container input {
+  -webkit-appearance: textfield;
+  -moz-appearance: textfield;
+  appearance: textfield;
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.2rem;
+  border: 2px solid transparent;
+  background-color: var(--clr-green-50);
+  text-align: right;
+  color: var(--clr-green-900);
+  font-weight: var(--fw-700);
+  font-size: 1.5rem;
+  padding-right: 1rem;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.bill-container input:hover,
+.people-container input:hover,
+.bill-container input:focus,
+.people-container input:focus {
+  border: 2px solid var(--clr-blue);
+}
+
+.input-text {
+  position: absolute;
+  top: 2.4rem;
+  left: 1rem;
+}
+
+.tip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  color: var(--clr-white);
+  margin-bottom: 2rem;
+}
+
+.tip-grid div {
+  background-color: var(--clr-green-900);
+  border-radius: 0.3rem;
+  height: 2.7rem;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.tip-grid label {
+  font-weight: var(--fw-700);
+  font-size: 1.5rem;
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+input[type='radio'] {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.tip-grid div:has(input[type='radio']:checked) {
+  background-color: var(--clr-blue);
+  color: var(--clr-green-900);
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.tip-grid div:has(input[type='number']) {
+  background-color: var(--clr-green-50);
+}
+
+.tip-grid input[type='number'] {
+  background-color: transparent;
+  border: none;
+  text-align: right;
+  height: 2rem;
+  outline: none;
+  padding-right: 1rem;
+  color: var(--clr-green-900);
+  font-weight: var(--fw-700);
+  width: 100%;
+  font-size: 1.5rem;
+  -moz-appearance: textfield;
+}
+
+.tip-grid input[type='number']::placeholder {
+  font-size: 1.5rem;
+  color: var(--clr-green-500);
+}
+
+.tip-grid div:hover {
+  background-color: var(--clr-blue-hover);
+  color: var(--clr-green-900);
+}
+
+.people-container {
+  margin-bottom: 2rem;
+}
+
+.people-container label {
+  position: relative;
+}
+
+.error {
+  position: absolute;
+  right: 0;
+  color: var(--clr-orange);
+}
+
+.hidden {
+  display: none;
+}
+
+.results-container {
+  background-color: var(--clr-green-900);
+  border-radius: 0.7rem;
+  padding: 2rem 1.5rem;
+}
+
+.amount,
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.bold {
+  color: var(--clr-white);
+  font-weight: var(--fw-700);
+}
+
+.per-person {
+  color: var(--clr-green-400);
+  font-size: 0.85rem;
+  font-weight: var(--fw-700);
+}
+
+.text-result {
+  color: var(--clr-blue);
+  font-weight: var(--fw-700);
+  font-size: 2rem;
+}
+
+.reset-btn button {
+  width: 100%;
+  background-color: var(--clr-blue);
+  border: none;
+  padding: 0.65rem;
+  border-radius: 0.4rem;
+  text-transform: uppercase;
+  font-weight: var(--fw-700);
+  font-size: 1.3rem;
+  color: var(--clr-green-900);
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.reset-btn button:hover {
+  background-color: var(--clr-blue-hover);
 }
