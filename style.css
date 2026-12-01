@@ -158,8 +158,9 @@ input::-webkit-inner-spin-button {
 .tip-grid input[type='number'] {
   background-color: transparent;
   border: none;
+  border-radius: 0.3rem;
   text-align: right;
-  height: 2rem;
+  height: 2.7rem;
   outline: none;
   padding-right: 1rem;
   color: var(--clr-green-900);
@@ -177,6 +178,10 @@ input::-webkit-inner-spin-button {
 .tip-grid div:hover {
   background-color: var(--clr-blue-hover);
   color: var(--clr-green-900);
+}
+
+.tip-grid input[type='number']:focus {
+  border: 2px solid var(--clr-blue);
 }
 
 .people-container {
@@ -207,6 +212,7 @@ input::-webkit-inner-spin-button {
 .total {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 1.5rem;
 }
 
@@ -243,4 +249,48 @@ input::-webkit-inner-spin-button {
 
 .reset-btn button:hover {
   background-color: var(--clr-blue-hover);
+}
+
+@media (min-width: 60em) {
+  .page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  header {
+    margin-bottom: 5rem;
+  }
+
+  .card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 60rem;
+  }
+
+  .bill-container {
+    margin-bottom: 2.5rem;
+  }
+
+  .tip-container p {
+    margin-bottom: 1rem;
+  }
+
+  .tip-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 2.5rem;
+  }
+
+  .results-container {
+    padding: 3.5rem 2rem 2rem 2rem;
+  }
+
+  .text-result {
+    font-size: 2.5rem;
+  }
+  .reset-btn {
+    margin-top: 10rem;
+  }
 }
