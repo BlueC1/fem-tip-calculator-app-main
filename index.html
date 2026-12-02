@@ -18,7 +18,7 @@
             <div class="bill-container">
               <label>
                 Bill
-                <input type="number" id="bill-input" />
+                <input type="number" id="bill-input" autocomplete="off" placeholder="0" step="any" />
 
                 <span class="input-text">
                   <img src="images/icon-dollar.svg" aria-hidden="true" />
@@ -32,32 +32,38 @@
               <div class="tip-grid">
                 <div>
                   <label for="5">5%</label>
-                  <input type="radio" name="tip" value="5" class="tip-input" id="5" />
+                  <input type="radio" name="tip" value="0.05" class="tip-input" id="5" autocomplete="off" />
                 </div>
 
                 <div>
                   <label for="10">10%</label>
-                  <input type="radio" name="tip" value="10" class="tip-input" id="10" />
+                  <input type="radio" name="tip" value="0.1" class="tip-input" id="10" autocomplete="off" />
                 </div>
 
                 <div>
                   <label for="15">15%</label>
-                  <input type="radio" name="tip" value="15" class="tip-input" id="15" />
+                  <input type="radio" name="tip" value="0.15" class="tip-input" id="15" autocomplete="off" />
                 </div>
 
                 <div>
                   <label for="25">25%</label>
-                  <input type="radio" name="tip" value="25" class="tip-input" id="25" />
+                  <input type="radio" name="tip" value="0.25" class="tip-input" id="25" autocomplete="off" />
                 </div>
 
                 <div>
                   <label for="50">50%</label>
-                  <input type="radio" name="tip" value="50" class="tip-input" id="50" />
+                  <input type="radio" name="tip" value="0.5" class="tip-input" id="50" autocomplete="off" />
                 </div>
 
                 <div>
                   <label for="custom" aria-label="Custom tip"></label>
-                  <input type="number" id="custom" placeholder="Custom" aria-placeholder="Custom tip" />
+                  <input
+                    type="number"
+                    id="custom"
+                    placeholder="Custom"
+                    aria-placeholder="Custom tip"
+                    autocomplete="off"
+                  />
                 </div>
               </div>
             </div>
@@ -66,7 +72,7 @@
               <label>
                 Number of People
 
-                <input type="number" id="people" />
+                <input type="number" id="people" autocomplete="off" placeholder="0" />
 
                 <p class="error hidden">Can't be zero</p>
 
@@ -75,6 +81,8 @@
                 </span>
               </label>
             </div>
+
+            <input type="submit" hidden />
           </div>
 
           <div class="results-container">
@@ -85,7 +93,7 @@
               </div>
 
               <div>
-                <p class="text-result">$0.00</p>
+                <p class="text-result" id="tip-amount">$0.00</p>
               </div>
             </div>
 
@@ -96,12 +104,12 @@
               </div>
 
               <div>
-                <p class="text-result">$0.00</p>
+                <p class="text-result" id="total-cost">$0.00</p>
               </div>
             </div>
 
             <div class="reset-btn">
-              <button type="reset">Reset</button>
+              <button type="reset" disabled id="reset">Reset</button>
             </div>
           </div>
         </div>
