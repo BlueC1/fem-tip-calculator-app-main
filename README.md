@@ -37,5 +37,5 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: (https://github.com/BlueC1/fem-tip-calculator-app-main)
-- Live Site URL: (https://bluec1.github.io/fem-tip-calculator-app-main/)
+- Solution URL: [Solution](https://github.com/BlueC1/fem-tip-calculator-app-main)
+- Live Site URL: [Live Site](https://bluec1.github.io/fem-tip-calculator-app-main/)
