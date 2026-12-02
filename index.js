@@ -9,7 +9,9 @@ const totalCost = document.getElementById('total-cost');
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  getResults();
+  if (billInput.value) {
+    getResults();
+  }
 });
 
 form.addEventListener('input', () => {
