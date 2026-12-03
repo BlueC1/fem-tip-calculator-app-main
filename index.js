@@ -5,6 +5,7 @@ const customTip = document.getElementById('custom');
 const numOfPeople = document.getElementById('people');
 const tipAmount = document.getElementById('tip-amount');
 const totalCost = document.getElementById('total-cost');
+const resetBtn = document.getElementById('reset');
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -14,17 +15,30 @@ form.addEventListener('submit', (e) => {
   }
 });
 
-form.addEventListener('input', () => {
-  const resetBtn = document.getElementById('reset');
+form.addEventListener('input', (e) => {
+  e.preventDefault();
 
-  if (billInput.value || tipRadio.checked || customTip.value || numOfPeople.value) {
-    resetBtn.style.opacity = '1';
-    resetBtn.style.cursor = 'pointer';
-    resetBtn.disabled = false;
-  } else {
-    resetBtn.style.opacity = '0.2';
-    resetBtn.style.cursor = 'auto';
+  if (billInput.value) {
+    getResults();
   }
+});
+
+form.addEventListener('input', () => {
+  tipRadio.forEach((radio) => {
+    if (billInput.value || radio.value || customTip.value || numOfPeople.value) {
+      resetBtn.style.opacity = '1';
+      resetBtn.style.cursor = 'pointer';
+      resetBtn.disabled = false;
+    } else {
+      resetBtn.style.opacity = '0.2';
+      resetBtn.style.cursor = 'auto';
+    }
+  });
+});
+
+resetBtn.addEventListener('click', () => {
+  tipAmount.textContent = '$0.00';
+  totalCost.textContent = '$0.00';
 });
 
 customTip.addEventListener('input', () => {
@@ -46,7 +60,7 @@ tipRadio.forEach((radio) => {
 function getResults() {
   const errorText = document.querySelector('.error');
 
-  if (!numOfPeople.value) {
+  if (!numOfPeople.value || numOfPeople.value === '0') {
     errorText.classList.remove('hidden');
     numOfPeople.classList.add('orange-border');
   } else {
@@ -59,6 +73,7 @@ function getResults() {
     }
   }
 }
+
 function getRadio() {
   const billAmount = parseFloat(billInput.value);
   const peopleAmount = parseInt(numOfPeople.value);
@@ -85,7 +100,7 @@ function getCustom() {
   const peopleAmount = parseInt(numOfPeople.value);
 
   const customTipVal = customTip.value;
-  const customFinal = (customTipVal / 100).toFixed(2);
+  const customFinal = customTipVal / 100;
 
   const tipAmountResults = (billAmount * customFinal) / peopleAmount;
 
